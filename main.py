@@ -6,21 +6,23 @@ while True:  # Keep showing the menu until the user picks 3
     print("2. View tasks")
     print("3. Exit")
 
-    choice = input("Enter choice: ")  # Read what the user typed
+    choice = input("Enter choice: ").strip() # Read what the user typed
 
     if choice == "1":
-        task = input("Enter task: ")
-        tasks.append(task)  # Put the new task at the end of the list
-        print("Task added successfully!")
+        task = input("Enter task: ").strip()
+        if task:
+            tasks.append(task)  # Put the new task at the end of the list
+            print("Task added successfully!")
+        else:
+            print("Task cannot be empty!")
 
     elif choice == "2":
-        if len(tasks) == 0:  # Check if the list is empty
+        if not tasks:  # Check if the list is empty
             print("No tasks yet.")
         else:
-            number = 1
-            for task in tasks:
-                print(f"{number}. {task}")
-                number = number + 1  # Move to the next number
+            for i, task in enumerate(tasks, start=1):  # Show each task with a number
+                print(f"{i}. {task}")
+
 
     elif choice == "3":
         print("Goodbye!")
